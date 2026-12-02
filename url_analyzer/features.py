@@ -1,3 +1,5 @@
+from urllib.parse import urlparse
+
 def url_length(url):
     return len(url)
 
@@ -29,8 +31,12 @@ print(url_length("http://abc.com.in"))
       
 
 def extract_features(url):
+    p = urlparse(url)
     return{
         "url": url,
+        "domain_length": len(p.netloc),
+        "path_length": len(p.path),
+        "has_query": p.query != "",
         "length":url_length(url),
         "digits":digit_counts(url),
         "has_@": has_at_sign(url),
@@ -40,3 +46,4 @@ def extract_features(url):
         "dots": dot_counts(url)}
 
 print(extract_features("http://paypa1-secure-login.com/verify?id=88213")) 
+print(extract_features("http://a.co"))
